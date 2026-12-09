@@ -21,6 +21,10 @@ Optional:
     - sts_access
     - sts_policy_document
     - tags
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -30,18 +34,23 @@ EOT
     display_name                           = string
     s3_access                              = string
     zero_etl_access                        = string
-    sts_access                             = optional(string)
-    s3_policy_document                     = optional(string)
-    region                                 = optional(string)
-    kms_policy_document                    = optional(string)
-    kms_access                             = optional(string)
+    availability_zone                      = optional(string)
+    cross_region_s3_restore_sources_access = optional(set(string))
     custom_domain_name                     = optional(string)
     default_dns_prefix                     = optional(string)
-    sts_policy_document                    = optional(string)
-    cross_region_s3_restore_sources_access = optional(set(string))
-    availability_zone                      = optional(string)
     delete_associated_resources            = optional(bool)
+    kms_access                             = optional(string)
+    kms_policy_document                    = optional(string)
+    region                                 = optional(string)
+    s3_policy_document                     = optional(string)
+    sts_access                             = optional(string)
+    sts_policy_document                    = optional(string)
     tags                                   = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 
